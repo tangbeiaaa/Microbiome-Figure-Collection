@@ -5,7 +5,7 @@ library(cowplot)
 
 # ------------------ 1. 读取数据 ------------------
 abund <- read.table("abundance.tsv", header = TRUE, sep = "\t", row.names = 1, check.names = FALSE)
-tax_anno <- read.table("tax.txt", header = TRUE, sep = "\t", stringsAsFactors = FALSE)
+tax_anno <- read.table("tax_self.txt", header = TRUE, sep = "\t", stringsAsFactors = FALSE)
 
 # 你的分组信息（保持原样）
 wm_cols <- c("A10_1","A11_1","A12_1","A7_1","A8_1","A9_1","B7_1","C10_1","C11_1","C12_1","C7_1","C8_1","C9_1")
