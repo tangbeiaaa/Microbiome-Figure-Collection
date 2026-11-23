@@ -1,0 +1,93 @@
+---
+title: "Figure 2a | Phylum Composition"
+author: "Your Name"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    df_print: paged
+    theme: cerulean
+    highlight: haddock
+    toc: true
+    toc_depth: 3
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  echo = TRUE,
+  comment = "#>",
+  message = FALSE,
+  warning = FALSE,
+  fig.align = "center",
+  fig.width = 8,
+  fig.height = 5,
+  dpi = 150
+)
+```
+
+If you use this script, please cite:
+
+ 
+
+# Figure 2a. Phylum Composition
+
+## Analysis Overview
+
+This analysis presents the microbial community composition at the phylum level across the WM, NM and BM groups.
+
+The top 10 phyla were selected based on their total abundance, while the remaining phyla were combined into "Others". Relative abundance was calculated for each sample, and samples were arranged according to the relative abundance of Actinomycetota within each group.
+
+## Input Files
+
+| File | Description |
+|:---|:---|
+| `bracken.P.0.2` | Phylum-level abundance table |
+| `metadata.txt` | Sample metadata containing sample names and group information |
+
+## Phylum Composition Plot
+
+```{r figure, echo=FALSE, message=FALSE, warning=FALSE, out.width="100%", fig.align="center"}
+pdf_image <- tempfile(fileext = ".png")
+
+invisible(
+  pdftools::pdf_convert(
+    "Figure2a.pdf",
+    format = "png",
+    dpi = 200,
+    pages = 1,
+    filenames = pdf_image,
+    verbose = FALSE
+  )
+)
+
+knitr::include_graphics(pdf_image)
+```
+
+# Output Files
+
+- `Stacked_Bar_NoGap_Alpha0.8.pdf`
+- `Group_mean_relative_abundance_long.csv`
+- `Group_mean_relative_abundance_wide.csv`
+- `Overall_relative_abundance.csv`
+
+# R Script
+
+The complete original R script is shown below.
+
+```{r, echo=FALSE, results='asis'}
+code <- readLines("微生物组成门.R", warn = FALSE)
+cat("```r\n")
+cat(code, sep = "\n")
+cat("\n```\n")
+```
+
+ 
+
+If you use this script, please cite:
+
+ 
+
+Copyright 2016-2023
