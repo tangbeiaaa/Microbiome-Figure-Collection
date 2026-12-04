@@ -1,17 +1,24 @@
 ---
 title: "Figure 2a | Phylum Composition"
-author: "Your Name"
+author: "Weiye Zhang, Xinyue Bi, Xinyang Zhong, Jiyao Li, Kai Chen, Yunyun Gao, Dong Zhang"
 date: "`r Sys.Date()`"
 output:
   html_document:
     df_print: paged
     theme: cerulean
     highlight: haddock
-    toc: true
+    toc: yes
     toc_depth: 3
     toc_float:
-      collapsed: false
-      smooth_scroll: true
+      collapsed: no
+      smooth_scroll: yes
+    code_folding: show
+  word_document:
+    toc: yes
+    toc_depth: 3
+  pdf_document:
+    toc: yes
+    toc_depth: 3
 ---
 
 ```{r setup, include=FALSE}
@@ -30,15 +37,9 @@ knitr::opts_chunk$set(
 
 If you use this script, please cite:
 
- 
+*Ultra-deep metagenomics reveals potential microbial mechanisms associated with musk quality in forest musk deer.*
 
 # Figure 2a. Phylum Composition
-
-## Analysis Overview
-
-This analysis presents the microbial community composition at the phylum level across the WM, NM and BM groups.
-
-The top 10 phyla were selected based on their total abundance, while the remaining phyla were combined into "Others". Relative abundance was calculated for each sample, and samples were arranged according to the relative abundance of Actinomycetota within each group.
 
 ## Input Files
 
@@ -78,16 +79,24 @@ knitr::include_graphics(pdf_image)
 The complete original R script is shown below.
 
 ```{r, echo=FALSE, results='asis'}
-code <- readLines("微生物组成门.R", warn = FALSE)
+code <- readLines("Phylum_Composition.R", warn = FALSE)
 cat("```r\n")
 cat(code, sep = "\n")
 cat("\n```\n")
 ```
 
- 
+---
 
-If you use this script, please cite:
+If you use this script, please cite 如果你使用本代码，请引用：
 
- 
+Weiye Zhang, Xinyue Bi, Xinyang Zhong, Jiyao Li, Kai Chen, Yunyun Gao*, Dong Zhang*.
 
-Copyright 2016-2023
+*Ultra-deep metagenomics reveals potential microbial mechanisms associated with musk quality in forest musk deer.*
+
+School of Ecology and Nature Conservation, Beijing Forestry University, Beijing 100083, China.
+
+College of Life Science and Engineering, Shenyang University, Shenyang, Liaoning 110044, China.
+
+Fengxian Fumin Forest Musk Deer Breeding Co., Ltd., Baoji, Shaanxi 721700, China.
+
+* Correspondence: en130434@bjfu.edu.cn (Yunyun Gao), ernest8445@163.com (Dong Zhang).

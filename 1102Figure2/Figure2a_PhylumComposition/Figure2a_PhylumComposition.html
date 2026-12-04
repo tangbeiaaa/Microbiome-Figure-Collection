@@ -9,9 +9,9 @@
 <meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
 
 
-<meta name="author" content="Your Name" />
+<meta name="author" content="Weiye Zhang, Xinyue Bi, Xinyang Zhong, Jiyao Li, Kai Chen, Yunyun Gao, Dong Zhang" />
 
-<meta name="date" content="2026-11-23" />
+<meta name="date" content="2026-12-04" />
 
 <title>Figure 2a | Phylum Composition</title>
 
@@ -1276,6 +1276,83 @@ window.buildTabsets = function(tocID) {
   });
 };
 
+</script>
+<script>
+window.initializeCodeFolding = function(show) {
+
+  // handlers for show-all and hide all
+  $("#rmd-show-all-code").click(function() {
+    $('div.r-code-collapse').each(function() {
+      $(this).collapse('show');
+    });
+  });
+  $("#rmd-hide-all-code").click(function() {
+    $('div.r-code-collapse').each(function() {
+      $(this).collapse('hide');
+    });
+  });
+
+  // index for unique code element ids
+  var currentIndex = 1;
+
+  // select all R code blocks
+  var rCodeBlocks = $('pre.r, pre.python, pre.bash, pre.sql, pre.cpp, pre.stan, pre.julia, pre.foldable');
+  rCodeBlocks.each(function() {
+    // skip if the block has fold-none class
+    if ($(this).hasClass('fold-none')) return;
+
+    // create a collapsable div to wrap the code in
+    var div = $('<div class="collapse r-code-collapse"></div>');
+    var showThis = (show || $(this).hasClass('fold-show')) && !$(this).hasClass('fold-hide');
+    var id = 'rcode-643E0F36' + currentIndex++;
+    div.attr('id', id);
+    $(this).before(div);
+    $(this).detach().appendTo(div);
+
+    // add a show code button right above
+    var showCodeText = $('<span>' + (showThis ? 'Hide' : 'Show') + '</span>');
+    var showCodeButton = $('<button type="button" class="btn btn-default btn-xs btn-secondary btn-sm code-folding-btn pull-right float-right"></button>');
+    showCodeButton.append(showCodeText);
+    showCodeButton
+        .attr('data-toggle', 'collapse')
+        .attr('data-bs-toggle', 'collapse') // BS5
+        .attr('data-target', '#' + id)
+        .attr('data-bs-target', '#' + id)   // BS5
+        .attr('aria-expanded', showThis)
+        .attr('aria-controls', id);
+
+    var buttonRow = $('<div class="row"></div>');
+    var buttonCol = $('<div class="col-md-12"></div>');
+
+    buttonCol.append(showCodeButton);
+    buttonRow.append(buttonCol);
+
+    div.before(buttonRow);
+
+    // show the div if necessary
+    if (showThis) div.collapse('show');
+
+    // update state of button on show/hide
+    //   * Change text
+    //   * add a class for intermediate states styling
+    div.on('hide.bs.collapse', function () {
+      showCodeText.text('Show');
+      showCodeButton.addClass('btn-collapsing');
+    });
+    div.on('hidden.bs.collapse', function () {
+      showCodeButton.removeClass('btn-collapsing');
+    });
+    div.on('show.bs.collapse', function () {
+      showCodeText.text('Hide');
+      showCodeButton.addClass('btn-expanding');
+    });
+    div.on('shown.bs.collapse', function () {
+      showCodeButton.removeClass('btn-expanding');
+    });
+
+  });
+
+}
 </script>
 <style type="text/css">.pagedtable {
 overflow: auto;
@@ -2628,6 +2705,15 @@ code span.st { color: #008080; }
 code span.va { } 
 code span.vs { color: #008080; } 
 code span.wa { color: #008000; font-weight: bold; } 
+.sourceCode .row {
+width: 100%;
+}
+.sourceCode {
+overflow-x: auto;
+}
+.code-folding-btn {
+margin-right: -30px;
+}
 </style>
 <script>
 // apply pandoc div.sourceCode style to pre.sourceCode instead
@@ -2739,6 +2825,9 @@ display: none;
 </style>
 
 <!-- code folding -->
+<style type="text/css">
+.code-folding-btn { margin-bottom: 4px; }
+</style>
 
 
 
@@ -2822,27 +2911,29 @@ font-size: 0.95em;
 
 <div id="header">
 
+<div class="btn-group pull-right float-right">
+<button type="button" class="btn btn-default btn-xs btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span>Code</span> <span class="caret"></span></button>
+<ul class="dropdown-menu dropdown-menu-right" style="min-width: 50px;">
+<li><a id="rmd-show-all-code" href="#">Show All Code</a></li>
+<li><a id="rmd-hide-all-code" href="#">Hide All Code</a></li>
+</ul>
+</div>
+
 
 
 <h1 class="title toc-ignore">Figure 2a | Phylum Composition</h1>
-<h4 class="author">Your Name</h4>
-<h4 class="date">2026-11-23</h4>
+<h4 class="author">Weiye Zhang, Xinyue Bi, Xinyang Zhong, Jiyao Li, Kai
+Chen, Yunyun Gao, Dong Zhang</h4>
+<h4 class="date">2026-12-04</h4>
 
 </div>
 
 
 <p>If you use this script, please cite:</p>
+<p><em>Ultra-deep metagenomics reveals potential microbial mechanisms
+associated with musk quality in forest musk deer.</em></p>
 <div id="figure-2a.-phylum-composition" class="section level1">
 <h1>Figure 2a. Phylum Composition</h1>
-<div id="analysis-overview" class="section level2">
-<h2>Analysis Overview</h2>
-<p>This analysis presents the microbial community composition at the
-phylum level across the WM, NM and BM groups.</p>
-<p>The top 10 phyla were selected based on their total abundance, while
-the remaining phyla were combined into “Others”. Relative abundance was
-calculated for each sample, and samples were arranged according to the
-relative abundance of Actinomycetota within each group.</p>
-</div>
 <div id="input-files" class="section level2">
 <h2>Input Files</h2>
 <table>
@@ -3267,8 +3358,22 @@ information</td>
 <span id="cb1-379"><a href="#cb1-379" tabindex="-1"></a>)</span>
 <span id="cb1-380"><a href="#cb1-380" tabindex="-1"></a></span>
 <span id="cb1-381"><a href="#cb1-381" tabindex="-1"></a><span class="fu">print</span>(overall_mean)</span></code></pre></div>
-<p>If you use this script, please cite:</p>
-<p>Copyright 2016-2023</p>
+<hr />
+<p>If you use this script, please cite 如果你使用本代码，请引用：</p>
+<p>Weiye Zhang, Xinyue Bi, Xinyang Zhong, Jiyao Li, Kai Chen, Yunyun
+Gao<em>, Dong Zhang</em>.</p>
+<p><em>Ultra-deep metagenomics reveals potential microbial mechanisms
+associated with musk quality in forest musk deer.</em></p>
+<p>School of Ecology and Nature Conservation, Beijing Forestry
+University, Beijing 100083, China.</p>
+<p>College of Life Science and Engineering, Shenyang University,
+Shenyang, Liaoning 110044, China.</p>
+<p>Fengxian Fumin Forest Musk Deer Breeding Co., Ltd., Baoji, Shaanxi
+721700, China.</p>
+<ul>
+<li>Correspondence: <a href="mailto:en130434@bjfu.edu.cn" class="email">en130434@bjfu.edu.cn</a> (Yunyun Gao), <a href="mailto:ernest8445@163.com" class="email">ernest8445@163.com</a>
+(Dong Zhang).</li>
+</ul>
 </div>
 
 
@@ -3306,6 +3411,11 @@ $(document).ready(function () {
 </script>
 
 <!-- code folding -->
+<script>
+$(document).ready(function () {
+  window.initializeCodeFolding("show" === "show");
+});
+</script>
 
 <script>
 $(document).ready(function ()  {

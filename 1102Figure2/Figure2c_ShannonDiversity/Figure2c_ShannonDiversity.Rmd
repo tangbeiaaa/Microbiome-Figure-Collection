@@ -1,0 +1,118 @@
+---
+title: "Figure 2c | Shannon Diversity"
+author: "Weiye Zhang"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    df_print: paged
+    theme: cerulean
+    highlight: haddock
+    toc: yes
+    toc_depth: 3
+    toc_float:
+      collapsed: no
+      smooth_scroll: yes
+    code_folding: show
+  word_document: default
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.align = "center"
+)
+```
+
+# If you use this script, please cite:
+
+**Ultra-deep metagenomics reveals potential microbial mechanisms associated with musk quality in forest musk deer**
+
+# Figure 2c. Shannon Diversity
+
+## Analysis Overview
+
+This analysis evaluates microbial alpha diversity using the Shannon diversity index across three groups (WM, NM, and BM).
+
+The figure presents the distribution of Shannon diversity values among the three groups using half-violin plots, scatter points, and boxplots.
+
+Pairwise group comparisons are performed using Wilcoxon rank-sum tests, with P values adjusted using the Benjamini-Hochberg (BH) method.
+
+## Input Files
+
+| File | Description |
+|---|---|
+| `data/bracken.S.alpha` | Alpha diversity table containing Shannon index values |
+| `data/metadata.txt` | Sample metadata containing group information (WM, NM, and BM) |
+
+## Figure
+
+The following figure shows the Shannon diversity distribution across the three groups.
+
+```{r figure, echo=FALSE, out.width="90%"}
+knitr::include_graphics("Figure2c.pdf")
+```
+
+## Statistical Analysis
+
+Pairwise Wilcoxon rank-sum tests are performed between the following groups:
+
+- NM vs BM
+- NM vs WM
+- BM vs WM
+
+P values are adjusted using the Benjamini-Hochberg (BH) method.
+
+Statistical significance is represented as:
+
+| Symbol | P value |
+|---|---|
+| *** | P < 0.001 |
+| ** | P < 0.01 |
+| * | P < 0.05 |
+| ns | P ≥ 0.05 |
+
+## Output Files
+
+| File | Description |
+|---|---|
+| `Figure2c.pdf` | Shannon diversity plot with statistical significance annotations |
+
+## R Script
+
+The complete R script used for this analysis is shown below.
+
+```{r source_code, echo=FALSE, results='asis'}
+cat("```r\n")
+cat(readLines("Alpha_Diversity.R", warn = FALSE), sep = "\n")
+cat("\n```")
+```
+
+# Citation
+
+If you use this script, please cite:
+
+**Authors:** Weiye Zhang, Xinyue Bi, Xinyang Zhong, Jiyao Li, Kai Chen, Yunyun Gao*, Dong Zhang*
+
+**Title:** Ultra-deep metagenomics reveals potential microbial mechanisms associated with musk quality in forest musk deer
+
+**Affiliations:**
+
+1. School of Ecology and Nature Conservation, Beijing Forestry University, Beijing 100083, China.
+2. College of Life Science and Engineering, Shenyang University, Shenyang, Liaoning 110044, China.
+3. Fengxian Fumin Forest Musk Deer Breeding Co., Ltd., Baoji, Shaanxi 721700, China.
+
+**Corresponding authors:**
+
+- Yunyun Gao: en130434@bjfu.edu.cn
+- Dong Zhang: ernest8445@163.com
+
+**ORCID:**
+
+- Yunyun Gao: https://orcid.org/0000-0003-3389-9385
+
+---
+
+Copyright 2016–2023 Yunyun Gao (高云云), Yong-Xin Liu (刘永鑫), Agricultural Genomics Institute at Shenzhen, Chinese Academy of Agricultural Sciences.
