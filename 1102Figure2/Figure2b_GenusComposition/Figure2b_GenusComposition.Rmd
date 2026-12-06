@@ -41,15 +41,6 @@ If you use this script, please cite:
 
 # Figure 2b. Genus Composition
 
-## Analysis Overview
-
-This analysis presents the microbial community composition at the genus level across the WM, NM and BM groups.
-
-The top 10 genera were selected based on their total abundance, while the remaining genera were combined into "Others". Relative abundance was calculated for each sample, and the genera were displayed using stacked area plots.
-
-Samples were arranged within each group according to the relative abundance of the most abundant genus. The three groups were displayed separately, with group-specific color annotations above each area plot.
-
-The genus names were assigned individual colors, and "Others" was displayed as a separate category.
 
 ## Input Files
 

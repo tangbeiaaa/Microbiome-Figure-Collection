@@ -1,0 +1,99 @@
+---
+title: "Figure 2d | PCoA and PERMANOVA"
+author: "Weiye Zhang, Xinyue Bi, Xinyang Zhong, Jiyao Li, Kai Chen, Yunyun Gao, Dong Zhang"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    df_print: paged
+    theme: cerulean
+    highlight: haddock
+    toc: yes
+    toc_depth: 3
+    toc_float:
+      collapsed: no
+      smooth_scroll: yes
+    code_folding: show
+  word_document:
+    toc: yes
+    toc_depth: 3
+  pdf_document:
+    toc: yes
+    toc_depth: 3
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  echo = TRUE,
+  comment = "#>",
+  message = FALSE,
+  warning = FALSE,
+  fig.align = "center",
+  fig.width = 8,
+  fig.height = 5,
+  dpi = 150
+)
+```
+
+If you use this script, please cite:
+
+*Ultra-deep metagenomics reveals potential microbial mechanisms associated with musk quality in forest musk deer.*
+
+# Figure 2d. PCoA and PERMANOVA
+
+## Input Files
+
+| File | Description |
+|:---|:---|
+| `data/bray_curtis.txt` | Bray-Curtis distance matrix |
+| `data/metadata.txt` | Sample metadata containing sample names and group information |
+
+## PCoA and PERMANOVA Plot
+
+```{r figure, echo=FALSE, message=FALSE, warning=FALSE, out.width="100%", fig.align="center"}
+pdf_image <- tempfile(fileext = ".png")
+
+invisible(
+  pdftools::pdf_convert(
+    "Figure2d.pdf",
+    format = "png",
+    dpi = 200,
+    pages = 1,
+    filenames = pdf_image,
+    verbose = FALSE
+  )
+)
+
+knitr::include_graphics(pdf_image)
+```
+
+# Output Files
+
+- `Figure2d.pdf`: PCoA plot with group ellipses and PERMANOVA statistics.
+
+# R Script
+
+The complete original R script is shown below.
+
+```{r, echo=FALSE, results='asis'}
+code <- readLines("Beta_Diversity.R", warn = FALSE)
+cat("```r\n")
+cat(code, sep = "\n")
+cat("\n```\n")
+```
+
+---
+
+If you use this script, please cite 如果你使用本代码，请引用：
+
+Weiye Zhang, Xinyue Bi, Xinyang Zhong, Jiyao Li, Kai Chen, Yunyun Gao*, Dong Zhang*.
+
+*Ultra-deep metagenomics reveals potential microbial mechanisms associated with musk quality in forest musk deer.*
+
+School of Ecology and Nature Conservation, Beijing Forestry University, Beijing 100083, China.
+
+College of Life Science and Engineering, Shenyang University, Shenyang, Liaoning 110044, China.
+
+Fengxian Fumin Forest Musk Deer Breeding Co., Ltd., Baoji, Shaanxi 721700, China.
+
+* Correspondence: en130434@bjfu.edu.cn (Yunyun Gao), ernest8444@163.com (Dong Zhang).

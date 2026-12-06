@@ -1,6 +1,6 @@
 ---
-title: "Figure 2c | Shannon Diversity"
-author: "Weiye Zhang"
+title: "Figure 2c. Shannon Diversity Analysis"
+author: "Weiye Zhang, Xinyue Bi, Xinyang Zhong, Jiyao Li, Kai Chen, Yunyun Gao*, Dong Zhang*"
 date: "`r Sys.Date()`"
 output:
   html_document:
@@ -13,74 +13,64 @@ output:
       collapsed: no
       smooth_scroll: yes
     code_folding: show
-  word_document: default
-  pdf_document: default
+  word_document:
+    toc: yes
+    toc_depth: 3
+  pdf_document:
+    toc: yes
+    toc_depth: 3
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(
+  collapse = TRUE,
   echo = TRUE,
-  warning = FALSE,
+  comment = "#>",
   message = FALSE,
-  fig.align = "center"
+  warning = FALSE,
+  fig.align = "center",
+  fig.width = 8,
+  fig.height = 5,
+  dpi = 150
 )
 ```
 
-# If you use this script, please cite:
+## If you use this script, please cite
 
-**Ultra-deep metagenomics reveals potential microbial mechanisms associated with musk quality in forest musk deer**
+Weiye Zhang, Xinyue Bi, Xinyang Zhong, Jiyao Li, Kai Chen, Yunyun Gao*, Dong Zhang*.
 
-# Figure 2c. Shannon Diversity
+*Ultra-deep metagenomics reveals potential microbial mechanisms associated with musk quality in forest musk deer.*
 
-## Analysis Overview
+## Figure 2c. Shannon Diversity Analysis
 
-This analysis evaluates microbial alpha diversity using the Shannon diversity index across three groups (WM, NM, and BM).
+### Analysis Overview
 
-The figure presents the distribution of Shannon diversity values among the three groups using half-violin plots, scatter points, and boxplots.
+This analysis compares the Shannon diversity index among three groups (WM, NM, and BM) to evaluate microbial alpha diversity.
 
-Pairwise group comparisons are performed using Wilcoxon rank-sum tests, with P values adjusted using the Benjamini-Hochberg (BH) method.
+Pairwise Wilcoxon tests are used to assess differences between groups, and P values are adjusted using the Benjamini-Hochberg method.
 
-## Input Files
+### Input Files
 
-| File | Description |
-|---|---|
-| `data/bracken.S.alpha` | Alpha diversity table containing Shannon index values |
-| `data/metadata.txt` | Sample metadata containing group information (WM, NM, and BM) |
+The analysis uses the following input files:
 
-## Figure
+- `data/bracken.S.alpha`: Alpha diversity data calculated from Bracken results.
+- `data/metadata.txt`: Sample metadata containing group information.
+- `Alpha_Diversity.R`: R script used for Shannon diversity analysis.
 
-The following figure shows the Shannon diversity distribution across the three groups.
+### Figure
 
-```{r figure, echo=FALSE, out.width="90%"}
-knitr::include_graphics("Figure2c.pdf")
+The following figure shows the Shannon diversity index across the three groups.
+
+```{r figure, echo=FALSE, message=FALSE, warning=FALSE, out.width="100%", fig.align="center"}
+knitr::include_graphics("Figure2c.png")
 ```
 
-## Statistical Analysis
+### Output Files
 
-Pairwise Wilcoxon rank-sum tests are performed between the following groups:
+- `Figure2c.pdf`: Original Shannon diversity figure.
+- `Figure2c.png`: PNG version of the figure used for display in this document.
 
-- NM vs BM
-- NM vs WM
-- BM vs WM
-
-P values are adjusted using the Benjamini-Hochberg (BH) method.
-
-Statistical significance is represented as:
-
-| Symbol | P value |
-|---|---|
-| *** | P < 0.001 |
-| ** | P < 0.01 |
-| * | P < 0.05 |
-| ns | P ≥ 0.05 |
-
-## Output Files
-
-| File | Description |
-|---|---|
-| `Figure2c.pdf` | Shannon diversity plot with statistical significance annotations |
-
-## R Script
+### R Script
 
 The complete R script used for this analysis is shown below.
 
@@ -90,29 +80,14 @@ cat(readLines("Alpha_Diversity.R", warn = FALSE), sep = "\n")
 cat("\n```")
 ```
 
-# Citation
+## References and Author Information
 
-If you use this script, please cite:
+Weiye Zhang, Xinyue Bi, Xinyang Zhong, Jiyao Li, Kai Chen, Yunyun Gao*, Dong Zhang*.
 
-**Authors:** Weiye Zhang, Xinyue Bi, Xinyang Zhong, Jiyao Li, Kai Chen, Yunyun Gao*, Dong Zhang*
-
-**Title:** Ultra-deep metagenomics reveals potential microbial mechanisms associated with musk quality in forest musk deer
-
-**Affiliations:**
+*Ultra-deep metagenomics reveals potential microbial mechanisms associated with musk quality in forest musk deer.*
 
 1. School of Ecology and Nature Conservation, Beijing Forestry University, Beijing 100083, China.
 2. College of Life Science and Engineering, Shenyang University, Shenyang, Liaoning 110044, China.
 3. Fengxian Fumin Forest Musk Deer Breeding Co., Ltd., Baoji, Shaanxi 721700, China.
 
-**Corresponding authors:**
-
-- Yunyun Gao: en130434@bjfu.edu.cn
-- Dong Zhang: ernest8445@163.com
-
-**ORCID:**
-
-- Yunyun Gao: https://orcid.org/0000-0003-3389-9385
-
----
-
-Copyright 2016–2023 Yunyun Gao (高云云), Yong-Xin Liu (刘永鑫), Agricultural Genomics Institute at Shenzhen, Chinese Academy of Agricultural Sciences.
+* Correspondence: en130434@bjfu.edu.cn (Yunyun Gao), ernest8445@163.com (Dong Zhang).
